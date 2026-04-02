@@ -1,23 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
+import HeroSection from "@/components/hero-section";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="z-10 w-full max-w-5xl items-center justify-center font-mono text-sm"
-      >
-        <h1 className="text-4xl font-bold text-center mb-4">
-          Git Analytics Dashboard
-        </h1>
-        <p className="text-center text-muted-foreground">
-          A modern dashboard for analyzing your Git repository data
-        </p>
-      </motion.div>
+    <main className="flex flex-col">
+      <HeroSection />
+      
+      {/* Placeholder section for smooth scroll target */}
+      <section id="architecture" className="min-h-screen bg-gradient-to-b from-black to-gray-900 flex items-center justify-center p-8">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-4xl font-bold text-white mb-4">
+            Architecture Explorer
+          </h2>
+          <p className="text-gray-400 text-lg">
+            Coming soon: Interactive repository architecture visualization
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
