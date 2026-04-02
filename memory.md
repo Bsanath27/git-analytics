@@ -9,7 +9,7 @@
 ## Completed Tasks
 
 ### Phase 0 - Foundation
-- [ ] T-000002: Scaffold Next.js 15 app with TypeScript, Tailwind CSS 4, and Framer Motion
+- [x] T-000002: Scaffold Next.js 15 app with TypeScript, Tailwind CSS 4, and Framer Motion ✅
 - [ ] T-000003: Set up GitHub GraphQL API client (Octokit) and git log parser
 - [ ] T-000004: Configure Syncfusion React Charts and React Flow dependencies
 
@@ -43,5 +43,15 @@
 
 ## Work Log
 
-<!-- Agents will update this as they complete tasks -->
+### 2026-04-02 - Foundation Phase
+
+**T-000002 - Next.js 15 Scaffold** ✅ COMPLETED by agent-architect
+- Initialized Next.js 15.5.14 with App Router and TypeScript 6.0.2
+- Configured Tailwind CSS 3.4.19 with Anthropic-inspired dark theme
+- Installed Framer Motion 12.38.0 for animations
+- Set up shadcn/ui component library
+- Created project structure: app/, components/, lib/
+- Added dark mode support via next-themes
+- Commit: `63d6f40` - "feat(architecture): scaffold Next.js 15 app with TypeScript and Tailwind"
+- Status: Done (cannot archive - has dependents)
 
