@@ -41,10 +41,88 @@ const AnimatedCounter = ({ end, label, duration = 2000 }: AnimatedCounterProps) 
       transition={{ duration: 0.5, delay: 0.3 }}
       className="flex flex-col items-center"
     >
-      <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
+      <div className="bg-gradient-to-r from-orange-300 to-amber-500 bg-clip-text text-4xl font-bold text-transparent md:text-5xl">
         {count.toLocaleString()}
       </div>
       <div className="text-sm md:text-base text-muted-foreground mt-2">{label}</div>
+    </motion.div>
+  );
+};
+
+interface GitHubStats {
+  stars?: number;
+  forks?: number;
+  commitCount?: number;
+  contributorCount?: number;
+}
+
+const HeroCounters = () => {
+  const [stats, setStats] = useState<GitHubStats>({
+    stars: 0,
+    forks: 0,
+    commitCount: 0,
+    contributorCount: 0,
+  });
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const response = await fetch("/api/muontickets/stats");
+        if (!response.ok) throw new Error("Failed to fetch stats");
+        const data = await response.json();
+        
+        setStats({
+          stars: data.stars || 0,
+          forks: data.forks || 0,
+          commitCount: data.commitCount || 0,
+          contributorCount: data.contributorCount || 0,
+        });
+      } catch (error) {
+        console.error("Error fetching stats:", error);
+        setStats({
+          stars: 0,
+          forks: 0,
+          commitCount: 0,
+          contributorCount: 0,
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchStats();
+  }, []);
+
+  if (loading) {
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className="mb-16 grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12"
+      >
+        {[...Array(4)].map((_, i) => (
+          <div key={i} className="flex flex-col items-center">
+            <div className="h-12 w-20 bg-orange-500/20 rounded animate-pulse" />
+            <div className="h-4 w-16 bg-gray-600/20 rounded mt-2 animate-pulse" />
+          </div>
+        ))}
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+      className="mb-16 grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12"
+    >
+      <AnimatedCounter end={stats.stars || 1} label="Stars" />
+      <AnimatedCounter end={stats.forks || 1} label="Forks" />
+      <AnimatedCounter end={stats.commitCount || 1} label="Commits" />
+      <AnimatedCounter end={stats.contributorCount || 1} label="Contributors" />
     </motion.div>
   );
 };
@@ -122,7 +200,7 @@ const ParticleBackground = () => {
 
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(79, 70, 229, 0.5)";
+        ctx.fillStyle = "rgba(249, 115, 22, 0.55)";
         ctx.fill();
 
         particles.slice(i + 1).forEach((other) => {
@@ -134,7 +212,7 @@ const ParticleBackground = () => {
             ctx.beginPath();
             ctx.moveTo(particle.x, particle.y);
             ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(79, 70, 229, ${0.2 * (1 - distance / connectionDistance)})`;
+            ctx.strokeStyle = `rgba(249, 115, 22, ${0.2 * (1 - distance / connectionDistance)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -149,7 +227,7 @@ const ParticleBackground = () => {
             ctx.beginPath();
             ctx.moveTo(particle.x, particle.y);
             ctx.lineTo(mouseX, mouseY);
-            ctx.strokeStyle = `rgba(79, 70, 229, ${0.5 * (1 - distance / 140)})`;
+            ctx.strokeStyle = `rgba(251, 146, 60, ${0.5 * (1 - distance / 140)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -180,41 +258,30 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-black">
+    <section id="overview" className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(249,115,22,0.16),_transparent_35%),linear-gradient(180deg,#09090b,#18181b)]">
       {/* Particles Background */}
       <ParticleBackground />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
-            Git Analytics
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-500 to-pink-600">
-              Dashboard
+          <h1 className="mb-6 text-5xl font-bold text-white md:text-7xl">
+            MuonTickets
+            <span className="block bg-gradient-to-r from-orange-300 via-orange-500 to-amber-400 bg-clip-text text-transparent">
+              Unpacked
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-12">
-            Visualize your repository's journey through interactive analytics, 
-            architecture insights, and contribution metrics
+          <p className="mx-auto mb-12 max-w-3xl text-lg text-gray-300 md:text-xl">
+            See how AI agents transform code reviews into automated tickets and ship work at scale
           </p>
         </motion.div>
 
         {/* Animated Counters */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-16"
-        >
-          <AnimatedCounter end={1247} label="Stars" />
-          <AnimatedCounter end={342} label="Forks" />
-          <AnimatedCounter end={5834} label="Commits" />
-          <AnimatedCounter end={87} label="Contributors" />
-        </motion.div>
+        <HeroCounters />
 
         {/* CTA Button */}
         <motion.div
@@ -224,7 +291,7 @@ export default function HeroSection() {
         >
           <button
             onClick={scrollToNextSection}
-            className="group relative inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/50 hover:scale-105"
+            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-8 py-4 font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-orange-500/30"
           >
             <span className="relative z-10">Explore Architecture</span>
             <svg
@@ -240,7 +307,7 @@ export default function HeroSection() {
                 d="M19 14l-7 7m0 0l-7-7m7 7V3"
               />
             </svg>
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           </button>
         </motion.div>
 
@@ -254,9 +321,9 @@ export default function HeroSection() {
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-6 h-10 border-2 border-gray-500 rounded-full p-1"
+            className="h-10 w-6 rounded-full border-2 border-orange-300/60 p-1"
           >
-            <div className="w-1.5 h-3 bg-gray-500 rounded-full mx-auto" />
+            <div className="mx-auto h-3 w-1.5 rounded-full bg-orange-300" />
           </motion.div>
         </motion.div>
       </div>

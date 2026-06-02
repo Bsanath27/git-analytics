@@ -5,36 +5,36 @@
  */
 
 export const chartColors = {
-  primary: '#3b82f6',      // blue-500
-  secondary: '#8b5cf6',    // violet-500
-  success: '#10b981',      // emerald-500
-  warning: '#f59e0b',      // amber-500
-  danger: '#ef4444',       // red-500
-  info: '#06b6d4',         // cyan-500
+  primary: '#f97316',      // orange-500
+  secondary: '#fb923c',    // orange-400
+  success: '#f59e0b',      // amber-500
+  warning: '#fdba74',      // orange-300
+  danger: '#ea580c',       // orange-600
+  info: '#fb7185',         // rose-400
   
   // Gradient colors for multi-series charts
   series: [
-    '#3b82f6', // blue-500
-    '#8b5cf6', // violet-500
-    '#10b981', // emerald-500
+    '#f97316', // orange-500
+    '#fb923c', // orange-400
+    '#fdba74', // orange-300
     '#f59e0b', // amber-500
-    '#ef4444', // red-500
-    '#06b6d4', // cyan-500
-    '#ec4899', // pink-500
-    '#14b8a6', // teal-500
+    '#ea580c', // orange-600
+    '#fb7185', // rose-400
+    '#fed7aa', // orange-200
+    '#b45309', // amber-700
   ],
   
   // Dark mode specific colors
   dark: {
-    background: '#0a0a0a',
+    background: '#09090b',
     cardBackground: '#18181b',
-    border: '#27272a',
+    border: '#3f2a1d',
     text: {
       primary: '#fafafa',
-      secondary: '#a1a1aa',
-      muted: '#71717a',
+      secondary: '#d6d3d1',
+      muted: '#a8a29e',
     },
-    grid: '#27272a',
+    grid: '#3f2a1d',
   },
 };
 
@@ -95,9 +95,11 @@ export const d3ColorScales = {
   ],
 };
 
-export default {
+const chartConfig = {
   chartColors,
   rechartsConfig,
   reactFlowConfig,
   d3ColorScales,
 };
+
+export default chartConfig;

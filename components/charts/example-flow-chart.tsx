@@ -123,13 +123,7 @@ export default function ExampleFlowChart() {
           fitView
         >
           <Controls
-            style={{
-              button: {
-                backgroundColor: chartColors.dark.cardBackground,
-                color: chartColors.dark.text.primary,
-                borderColor: chartColors.dark.border,
-              },
-            }}
+            className="!bg-zinc-900/90 !border !border-zinc-800"
           />
           <Background
             variant={BackgroundVariant.Dots}

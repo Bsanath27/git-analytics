@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@octokit/graphql": "^9.0.3",
@@ -20,18 +22,21 @@
     "clsx": "^2.1.1",
     "d3": "^7.9.0",
     "framer-motion": "^12.38.0",
-    "next": "^16.2.2",
+    "next": "^15.5.14",
     "next-themes": "^0.4.6",
-    "postcss": "^8.4.31",
+    "postcss": "8.4.31",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "recharts": "^3.8.1",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^3.4.19",
-    "typescript": "^6.0.2"
+    "typescript": "5.7.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@vitest/coverage-v8": "^4.1.2",
     "eslint": "^9.39.4",
-    "eslint-config-next": "^16.2.2"
+    "eslint-config-next": "^15.5.14",
+    "vitest": "^4.1.2"
   }
 }
